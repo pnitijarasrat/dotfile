@@ -2,6 +2,10 @@
 
 Supersedes ADR 0007's "always shows Vintage's dark colorscheme"; Neovim still stays out of the **Switch**.
 
+Superseded by ADR 0015: Neovim now shows the **Gruvbox Slate theme**, and its colorschemes share one loader, `nvim/lua/theme_colors.lua`.
+
+Superseded by ADR 0015: Neovim now shows the **Gruvbox Slate theme**, and its colorschemes share one loader, `nvim/lua/theme_colors.lua`.
+
 ADR 0007 kept Neovim on its hand-written dark Vintage colorscheme because Vintage's Neovim values aren't in the **Theme source file**. The **Marigold theme** is dark, and every value Neovim needs is already in `themes/marigold.json`. So `nvim/colors/marigold.lua` reads its roles from that file when it loads, with no hex of its own, and LazyVim's default colorscheme is now `marigold`.
 
 ## Considered options

@@ -63,6 +63,7 @@ for (const { id, theme } of themes(root)) {
 const specs = {
   vintage: { style: "square", width: 4, active: "frame_face", inactive: "frame_shadow" },
   marigold: { style: "round", width: 2, active: "frame_selection", inactive: "frame_shadow" },
+  "gruvbox-slate": { style: "round", width: 2, active: "frame_selection", inactive: "frame_shadow" },
 };
 
 for (const [id, { style, ...borders }] of Object.entries(specs)) {
