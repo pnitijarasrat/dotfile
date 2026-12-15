@@ -57,8 +57,9 @@ test("LazyVim picks a fresh install's defaults (Snacks picker and explorer)", fu
   assert(install_version >= 8, "install_version " .. tostring(install_version) .. " keeps fzf-lua and neo-tree")
 end)
 
-test("only marigold and vintage colorschemes are left", function()
+test("only the gruvbox-slate, marigold and vintage colorschemes are left", function()
   eq(exists("colors/grayscale.lua"), false, "grayscale.lua exists")
+  eq(exists("colors/gruvbox-slate.lua"), true, "gruvbox-slate.lua exists")
   eq(exists("colors/marigold.lua"), true, "marigold.lua exists")
   eq(exists("colors/vintage.lua"), true, "vintage.lua exists")
 end)

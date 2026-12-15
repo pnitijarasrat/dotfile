@@ -192,6 +192,7 @@ const macosCommands = (dark, accent, variant, highlight) => [
 // macOS's highlight colors as System Settings stores them.
 const yellow = "1.000000 0.937255 0.690196 Yellow";
 const blue = "0.698039 0.843137 1.000000 Blue";
+const orange = "1.000000 0.874510 0.701961 Orange";
 
 test("switching sets macOS appearance, accent and highlight color to the Theme's", () => {
   const root = scratch();
@@ -351,6 +352,17 @@ function sees(root) {
 
 // Each Theme as the spec and its source file describe it.
 const expected = {
+  "gruvbox-slate": {
+    ghostty: "theme = gruvbox-slate\n",
+    sketchybar: "gruvbox-slate\n",
+    // Rounded, 2 wide, Gruvbox orange frame_selection and near-black slate frame_shadow.
+    borders: "style=round\nwidth=2.0\nhidpi=on\nactive_color=0xfffe8019\ninactive_color=0xff171c21\n",
+    starship: "starship/themes/gruvbox-slate.toml\n",
+    vscode: "Gruvbox Slate",
+    chrome: "Gruvbox Slate",
+    // Dark, orange accent with the Aqua variant for any color, orange highlight.
+    macos: macosCommands(true, "1", "1", orange),
+  },
   marigold: {
     ghostty: "theme = marigold\n",
     sketchybar: "marigold\n",
