@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Gruvbox Slate",
+  "version": "1.0",
+  "description": "The Gruvbox Slate Theme for the Chrome window. See docs/theme-spec.md.",
+  "theme": {
+    "colors": {
+      "frame": [42, 50, 58],
+      "frame_inactive": [42, 50, 58],
+      "background_tab": [42, 50, 58],
+      "background_tab_inactive": [42, 50, 58],
+      "tab_background_text": [235, 219, 178],
+      "tab_background_text_inactive": [111, 123, 134],
+      "toolbar": [42, 50, 58],
+      "tab_text": [235, 219, 178],
+      "toolbar_text": [235, 219, 178],
+      "toolbar_button_icon": [235, 219, 178],
+      "bookmark_text": [235, 219, 178],
+      "omnibox_background": [31, 37, 43],
+      "omnibox_text": [235, 219, 178],
+      "ntp_background": [23, 28, 33],
+      "ntp_text": [235, 219, 178],
+      "ntp_link": [235, 219, 178]
+    }
+  }
+}

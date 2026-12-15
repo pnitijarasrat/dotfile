@@ -1,0 +1,62 @@
+# Gruvbox Slate theme: Work surface (dark: Gruvbox cream on blue-grey slate, Gruvbox orange accent)
+# Roles from docs/theme-spec.md, values from themes/gruvbox-slate.json
+# Ghostty has no trailing comments, so each role or rule name is on the line above its value
+# work_bg
+background = #1F252B
+# work_fg
+foreground = #EBDBB2
+
+# work_cursor
+cursor-color = #FE8019
+# work_cursor_text
+cursor-text = #1F252B
+# work_selection
+selection-background = #3A4754
+# work_selection_text
+selection-foreground = #EBDBB2
+
+# Normal colors (0-7)
+# ansi_0
+palette = 0=#2C343C
+# ansi_1
+palette = 1=#E0402F
+# ansi_2
+palette = 2=#98971A
+# ansi_3
+palette = 3=#D79921
+# ansi_4
+palette = 4=#458588
+# ansi_5
+palette = 5=#B16286
+# ansi_6
+palette = 6=#689D6A
+# ansi_7
+palette = 7=#A89984
+
+# Bright colors (8-15)
+# ansi_8
+palette = 8=#5C6773
+# ansi_9
+palette = 9=#FB4934
+# ansi_10
+palette = 10=#B8BB26
+# ansi_11
+palette = 11=#FABD2F
+# ansi_12
+palette = 12=#83A598
+# ansi_13
+palette = 13=#D3869B
+# ansi_14
+palette = 14=#8EC07C
+# ansi_15
+palette = 15=#FBF1C7
+
+# Window shape, from the Theme rules
+# opacity
+background-opacity = 0.85
+# blur
+background-blur = 20
+# radius: rounded corners, no title bar
+window-decoration = auto
+# radius
+macos-titlebar-style = hidden

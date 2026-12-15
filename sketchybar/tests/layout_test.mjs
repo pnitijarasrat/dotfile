@@ -100,7 +100,7 @@ test("a Switch back to Vintage stops yabai signalling Marigold's bar", () => wit
   }
 }));
 
-for (const theme of ["vintage", "marigold"]) {
+for (const theme of ["vintage", "marigold", "gruvbox-slate"]) {
   test(`${theme}: the bar loads in full when yabai isn't running`, () => withScratch((bar) => {
     switchTo(bar, theme);
     const running = calls(bar);

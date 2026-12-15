@@ -82,10 +82,11 @@ const windowKeys = [
 ];
 
 // Each Theme's corners, as its spec sets them: Vintage's square, with no
-// window frame; Marigold's rounded, with no title bar.
+// window frame; Marigold's and Gruvbox Slate's rounded, with no title bar.
 const corners = {
   vintage: { "window-decoration": "none", "macos-titlebar-style": "transparent" },
   marigold: { "window-decoration": "auto", "macos-titlebar-style": "hidden" },
+  "gruvbox-slate": { "window-decoration": "auto", "macos-titlebar-style": "hidden" },
 };
 
 // A Theme's whole window shape: opacity and blur from its Theme rules, and
@@ -166,7 +167,7 @@ const shown = (key, value) => (key === "background-blur" && value === "0" ? "fal
 
 if (existsSync(app)) {
   test("Ghostty resolves Vintage's window before any Switch, and each Theme's after a Switch to it", () => {
-    for (const [activeTheme, id] of [[undefined, "vintage"], ["marigold", "marigold"], ["vintage", "vintage"]]) {
+    for (const [activeTheme, id] of [[undefined, "vintage"], ["marigold", "marigold"], ["gruvbox-slate", "gruvbox-slate"], ["vintage", "vintage"]]) {
       const values = resolved(activeTheme);
       for (const [key, value] of Object.entries(windowShape(id))) {
         eq(values[key], shown(key, value), `${key} with ${activeTheme ?? "no Switch"}`);

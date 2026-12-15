@@ -1,0 +1,462 @@
+// Gruvbox Slate theme for VSCode (docs/theme-spec.md).
+// The workbench is Frame (#20): Win95 grey chrome, a navy title bar, and
+// menus and pickers. The editor, terminal, token colors (#19) and inline
+// code popups (#20) are Work surface.
+// Raw hex with spec role names in comments.
+// VSCode's widgets keep their rounded corners (a Known exception in the spec).
+{
+  "name": "Gruvbox Slate",
+  "type": "dark",
+  "semanticHighlighting": true,
+  // Semantic tokens fall back to the TextMate rules below, except that
+  // TS/JS mark every const local readonly (variable.other.constant), which
+  // would paint ordinary locals syntax_constant.
+  "semanticTokenColors": {
+    "variable.readonly": "#EBDBB2" // work_fg
+  },
+  "colors": {
+    // Base. The global foreground is frame_text: it reads on both Frame grey
+    // and work_bg (settings, welcome and other editor-area pages, and the
+    // panel's lists). Editor text sets its own work_fg.
+    "foreground": "#EBDBB2", // frame_text
+    "descriptionForeground": "#8E99A3", // frame_gray_text
+    "disabledForeground": "#8E99A3", // frame_gray_text
+    "errorForeground": "#FB4934", // frame_data_red
+    "icon.foreground": "#EBDBB2", // frame_text
+    "focusBorder": "#EBDBB2", // frame_text (Win95 focus rectangle)
+    "selection.background": "#FE8019", // frame_selection
+    "widget.border": "#171C21", // frame_shadow
+    "sash.hoverBorder": "#FE8019", // frame_selection
+    "progressBar.background": "#FE8019", // frame_selection
+    "badge.background": "#FE8019", // frame_selection
+    "badge.foreground": "#1F252B", // frame_selection_text
+    // Links are ansi_12 on both Frame grey (sidebar) and work_bg (hover,
+    // settings): it reads on both.
+    "textLink.foreground": "#83A598", // ansi_12
+    "textLink.activeForeground": "#83A598", // ansi_12
+
+    // Title bar (window.titleBarStyle "custom" in settings.json)
+    "titleBar.activeBackground": "#2A323A", // frame_title
+    "titleBar.activeForeground": "#EBDBB2", // frame_title_text
+    "titleBar.inactiveBackground": "#2A323A", // frame_title_inactive
+    "titleBar.inactiveForeground": "#6F7B86", // frame_title_inactive_text
+    "commandCenter.background": "#1F252B", // frame_window
+    "commandCenter.foreground": "#EBDBB2", // frame_text
+    "commandCenter.activeBackground": "#343E47", // frame_light
+    "commandCenter.activeForeground": "#EBDBB2", // frame_text
+    "commandCenter.border": "#171C21", // frame_shadow
+    "commandCenter.activeBorder": "#171C21", // frame_shadow
+    "commandCenter.inactiveForeground": "#8E99A3", // frame_gray_text
+    "commandCenter.inactiveBorder": "#171C21", // frame_shadow
+
+    // Activity bar
+    "activityBar.background": "#2A323A", // frame_face
+    "activityBar.foreground": "#EBDBB2", // frame_text
+    "activityBar.inactiveForeground": "#8E99A3", // frame_gray_text
+    "activityBar.activeBorder": "#FE8019", // frame_selection
+    "activityBar.activeBackground": "#343E47", // frame_light (pushed in)
+    "activityBar.border": "#171C21", // frame_shadow
+    "activityBarBadge.background": "#FE8019", // frame_selection
+    "activityBarBadge.foreground": "#1F252B", // frame_selection_text
+
+    // Sidebar
+    "sideBar.background": "#2A323A", // frame_face
+    "sideBar.foreground": "#EBDBB2", // frame_text
+    "sideBar.border": "#171C21", // frame_shadow
+    "sideBarTitle.background": "#2A323A", // frame_face
+    "sideBarTitle.foreground": "#EBDBB2", // frame_text
+    "sideBarSectionHeader.background": "#2A323A", // frame_face
+    "sideBarSectionHeader.foreground": "#EBDBB2", // frame_text
+    "sideBarSectionHeader.border": "#171C21", // frame_shadow
+    "sideBarStickyScroll.background": "#2A323A", // frame_face
+
+    // Lists and trees (sidebar, pickers, notifications)
+    "list.activeSelectionBackground": "#FE8019", // frame_selection
+    "list.activeSelectionForeground": "#1F252B", // frame_selection_text
+    "list.activeSelectionIconForeground": "#1F252B", // frame_selection_text
+    "list.inactiveSelectionBackground": "#343E47", // frame_light
+    "list.inactiveSelectionForeground": "#EBDBB2", // frame_text
+    "list.inactiveSelectionIconForeground": "#EBDBB2", // frame_text
+    "list.hoverBackground": "#343E47", // frame_light
+    "list.hoverForeground": "#EBDBB2", // frame_text
+    "list.focusOutline": "#EBDBB2", // frame_text
+    "list.inactiveFocusOutline": "#171C21", // frame_shadow
+    "list.highlightForeground": "#83A598", // frame_data_blue
+    "list.focusHighlightForeground": "#1F252B", // frame_selection_text
+    "list.errorForeground": "#FB4934", // frame_data_red
+    "list.warningForeground": "#FABD2F", // frame_data_yellow
+    "list.invalidItemForeground": "#8E99A3", // frame_gray_text
+    "list.deemphasizedForeground": "#8E99A3", // frame_gray_text
+    "list.dropBackground": "#343E47", // frame_light
+    "tree.indentGuidesStroke": "#171C21", // frame_shadow
+    "tree.inactiveIndentGuidesStroke": "#171C21", // frame_shadow
+
+    // Git decorations show on Frame grey (explorer, tabs, quick open)
+    "gitDecoration.addedResourceForeground": "#B8BB26", // frame_data_green
+    "gitDecoration.untrackedResourceForeground": "#B8BB26", // frame_data_green
+    "gitDecoration.modifiedResourceForeground": "#FABD2F", // frame_data_yellow
+    "gitDecoration.renamedResourceForeground": "#8EC07C", // frame_data_cyan
+    "gitDecoration.deletedResourceForeground": "#FB4934", // frame_data_red
+    "gitDecoration.conflictingResourceForeground": "#D3869B", // frame_data_magenta
+    "gitDecoration.ignoredResourceForeground": "#8E99A3", // frame_gray_text
+    "gitDecoration.submoduleResourceForeground": "#83A598", // frame_data_blue
+
+    // Tabs. The active tab is a pushed-in button with a navy top edge, like
+    // the front app's task button in SketchyBar.
+    "editorGroupHeader.tabsBackground": "#2A323A", // frame_face
+    "editorGroupHeader.tabsBorder": "#171C21", // frame_shadow
+    "editorGroupHeader.noTabsBackground": "#2A323A", // frame_face
+    "editorGroup.border": "#171C21", // frame_shadow
+    "tab.border": "#171C21", // frame_shadow
+    "tab.activeBackground": "#343E47", // frame_light
+    "tab.activeForeground": "#EBDBB2", // frame_text
+    "tab.activeBorderTop": "#FE8019", // frame_selection
+    "tab.inactiveBackground": "#2A323A", // frame_face
+    "tab.inactiveForeground": "#EBDBB2", // frame_text
+    "tab.hoverBackground": "#343E47", // frame_light
+    "tab.hoverForeground": "#EBDBB2", // frame_text
+    "tab.unfocusedActiveBackground": "#343E47", // frame_light
+    "tab.unfocusedActiveForeground": "#EBDBB2", // frame_text
+    "tab.unfocusedActiveBorderTop": "#171C21", // frame_shadow
+    "tab.unfocusedInactiveBackground": "#2A323A", // frame_face
+    "tab.unfocusedInactiveForeground": "#EBDBB2", // frame_text
+    "tab.unfocusedHoverBackground": "#343E47", // frame_light
+    "tab.unfocusedHoverForeground": "#EBDBB2", // frame_text
+    "tab.activeModifiedBorder": "#FE8019", // frame_selection
+    "tab.inactiveModifiedBorder": "#171C21", // frame_shadow
+    "breadcrumb.background": "#2A323A", // frame_face
+    "breadcrumb.foreground": "#EBDBB2", // frame_text
+    "breadcrumb.focusForeground": "#EBDBB2", // frame_text
+    "breadcrumb.activeSelectionForeground": "#83A598", // frame_data_blue
+    "breadcrumbPicker.background": "#2A323A", // frame_face
+
+    // Panel. Deviation: the panel body is work_bg, not frame_face. It mostly
+    // holds the terminal, a Work surface. Its lists (problems, terminal tabs)
+    // draw in the global foreground, frame_text, which reads on work_bg too;
+    // VSCode has no panel.foreground.
+    "panel.background": "#1F252B", // work_bg
+    "panel.border": "#171C21", // frame_shadow
+    "panelTitle.activeForeground": "#EBDBB2", // work_fg
+    "panelTitle.inactiveForeground": "#5C6773", // work_line_number
+    "panelTitle.activeBorder": "#FE8019", // frame_selection
+    "panelSectionHeader.background": "#2A323A", // frame_face
+    "panelSectionHeader.foreground": "#EBDBB2", // frame_text
+    "panelSectionHeader.border": "#171C21", // frame_shadow
+    "panelSection.border": "#171C21", // frame_shadow
+    "panelInput.border": "#171C21", // frame_shadow
+    "outputView.background": "#1F252B", // work_bg
+    "problemsErrorIcon.foreground": "#FB4934", // syntax_error
+    "problemsWarningIcon.foreground": "#FABD2F", // syntax_warning
+    "problemsInfoIcon.foreground": "#8EC07C", // syntax_function
+
+    // Scrollbars (opaque). The thumb is frame_shadow rather than frame_face:
+    // without bevels a frame_face thumb vanishes on the Frame grey sidebar.
+    "scrollbarSlider.background": "#171C21", // frame_shadow
+    "scrollbarSlider.hoverBackground": "#171C21", // frame_shadow
+    "scrollbarSlider.activeBackground": "#FE8019", // frame_selection
+
+    // Status bar. Status data uses the Frame data colors. Deviation: the
+    // problems counter stays frame_text; VSCode has no color key for it.
+    "statusBar.background": "#2A323A", // frame_face
+    "statusBar.foreground": "#EBDBB2", // frame_text
+    "statusBar.border": "#171C21", // frame_shadow
+    "statusBar.noFolderBackground": "#2A323A", // frame_face
+    "statusBar.noFolderForeground": "#EBDBB2", // frame_text
+    "statusBar.debuggingBackground": "#2A323A", // frame_face
+    "statusBar.debuggingForeground": "#FE8019", // frame_data_orange
+    "statusBar.focusBorder": "#EBDBB2", // frame_text
+    "statusBarItem.hoverBackground": "#343E47", // frame_light
+    "statusBarItem.hoverForeground": "#EBDBB2", // frame_text
+    "statusBarItem.activeBackground": "#343E47", // frame_light
+    "statusBarItem.focusBorder": "#EBDBB2", // frame_text
+    "statusBarItem.compactHoverBackground": "#343E47", // frame_light
+    "statusBarItem.prominentBackground": "#2A323A", // frame_face
+    "statusBarItem.prominentForeground": "#EBDBB2", // frame_text
+    "statusBarItem.prominentHoverBackground": "#343E47", // frame_light
+    "statusBarItem.remoteBackground": "#FE8019", // frame_selection
+    "statusBarItem.remoteForeground": "#1F252B", // frame_selection_text
+    "statusBarItem.remoteHoverBackground": "#FE8019", // frame_selection
+    "statusBarItem.offlineBackground": "#2A323A", // frame_face
+    "statusBarItem.offlineForeground": "#FB4934", // frame_data_red
+    "statusBarItem.errorBackground": "#2A323A", // frame_face
+    "statusBarItem.errorForeground": "#FB4934", // frame_data_red
+    "statusBarItem.errorHoverBackground": "#343E47", // frame_light
+    "statusBarItem.warningBackground": "#2A323A", // frame_face
+    "statusBarItem.warningForeground": "#FABD2F", // frame_data_yellow
+    "statusBarItem.warningHoverBackground": "#343E47", // frame_light
+
+    // Inputs, dropdowns, buttons: Win95 edit fields and push buttons
+    "input.background": "#1F252B", // frame_window
+    "input.foreground": "#EBDBB2", // frame_text
+    "input.border": "#171C21", // frame_shadow
+    "input.placeholderForeground": "#8E99A3", // frame_gray_text
+    "inputOption.activeBackground": "#FE8019", // frame_selection
+    "inputOption.activeForeground": "#1F252B", // frame_selection_text
+    "inputOption.activeBorder": "#FE8019", // frame_selection
+    "inputValidation.errorBackground": "#343E47", // frame_tooltip
+    "inputValidation.errorForeground": "#EBDBB2", // frame_text
+    "inputValidation.errorBorder": "#FB4934", // frame_data_red
+    "inputValidation.warningBackground": "#343E47", // frame_tooltip
+    "inputValidation.warningForeground": "#EBDBB2", // frame_text
+    "inputValidation.warningBorder": "#FABD2F", // frame_data_yellow
+    "inputValidation.infoBackground": "#343E47", // frame_tooltip
+    "inputValidation.infoForeground": "#EBDBB2", // frame_text
+    "inputValidation.infoBorder": "#83A598", // frame_data_blue
+    "dropdown.background": "#1F252B", // frame_window
+    "dropdown.listBackground": "#1F252B", // frame_window
+    "dropdown.foreground": "#EBDBB2", // frame_text
+    "dropdown.border": "#171C21", // frame_shadow
+    "checkbox.background": "#1F252B", // frame_window
+    "checkbox.foreground": "#EBDBB2", // frame_text
+    "checkbox.border": "#171C21", // frame_shadow
+    "button.background": "#2A323A", // frame_face
+    "button.foreground": "#EBDBB2", // frame_text
+    "button.border": "#0E1215", // frame_dark_shadow
+    "button.hoverBackground": "#343E47", // frame_light
+    "button.separator": "#171C21", // frame_shadow
+    "button.secondaryBackground": "#2A323A", // frame_face
+    "button.secondaryForeground": "#EBDBB2", // frame_text
+    "button.secondaryHoverBackground": "#343E47", // frame_light
+    "keybindingLabel.background": "#2A323A", // frame_face
+    "keybindingLabel.foreground": "#EBDBB2", // frame_text
+    "keybindingLabel.border": "#171C21", // frame_shadow
+    "keybindingLabel.bottomBorder": "#171C21", // frame_shadow
+
+    // Command palette and quick open
+    "quickInput.background": "#2A323A", // frame_face
+    "quickInput.foreground": "#EBDBB2", // frame_text
+    "quickInputTitle.background": "#2A323A", // frame_face
+    "quickInputList.focusBackground": "#FE8019", // frame_selection
+    "quickInputList.focusForeground": "#1F252B", // frame_selection_text
+    "quickInputList.focusIconForeground": "#1F252B", // frame_selection_text
+    "pickerGroup.foreground": "#8E99A3", // frame_gray_text
+    "pickerGroup.border": "#171C21", // frame_shadow
+
+    // Context menus (window.menuStyle "custom" in settings.json)
+    "menu.background": "#2A323A", // frame_face
+    "menu.foreground": "#EBDBB2", // frame_text
+    "menu.selectionBackground": "#FE8019", // frame_selection
+    "menu.selectionForeground": "#1F252B", // frame_selection_text
+    "menu.separatorBackground": "#171C21", // frame_shadow
+    "menu.border": "#171C21", // frame_shadow
+
+    // Notifications
+    "notifications.background": "#2A323A", // frame_face
+    "notifications.foreground": "#EBDBB2", // frame_text
+    "notifications.border": "#171C21", // frame_shadow
+    "notificationCenter.border": "#171C21", // frame_shadow
+    "notificationToast.border": "#171C21", // frame_shadow
+    "notificationCenterHeader.background": "#2A323A", // frame_face
+    "notificationCenterHeader.foreground": "#EBDBB2", // frame_text
+    "notificationLink.foreground": "#83A598", // frame_data_blue
+    "notificationsErrorIcon.foreground": "#FB4934", // frame_data_red
+    "notificationsWarningIcon.foreground": "#FABD2F", // frame_data_yellow
+    "notificationsInfoIcon.foreground": "#83A598", // frame_data_blue
+
+    // Editor widgets that are not code (find, rename) are Frame dialogs
+    "editorWidget.background": "#2A323A", // frame_face
+    "editorWidget.foreground": "#EBDBB2", // frame_text
+    "editorWidget.border": "#171C21", // frame_shadow
+    "editorWidget.resizeBorder": "#171C21", // frame_shadow
+    "debugToolBar.background": "#2A323A", // frame_face
+    "debugToolBar.border": "#171C21", // frame_shadow
+
+    // Inline code popups are Work surface: suggest, hover, parameter hints
+    // (drawn with the hover colors) and peek.
+    "editorSuggestWidget.background": "#1F252B", // work_bg
+    "editorSuggestWidget.foreground": "#EBDBB2", // work_fg
+    "editorSuggestWidget.border": "#3D4852", // work_popup_border
+    "editorSuggestWidget.selectedBackground": "#3A4754", // work_selection
+    "editorSuggestWidget.selectedForeground": "#EBDBB2", // work_selection_text
+    "editorSuggestWidget.selectedIconForeground": "#EBDBB2", // work_selection_text
+    "editorSuggestWidget.highlightForeground": "#FB4934", // syntax_keyword
+    // Deviation: matched letters on the selected row are ansi_11, not a
+    // syntax role; no syntax role reads on work_selection navy.
+    "editorSuggestWidget.focusHighlightForeground": "#FE8019", // frame_selection
+    "editorSuggestWidgetStatus.foreground": "#5C6773", // work_line_number
+    "editorHoverWidget.background": "#1F252B", // work_bg
+    "editorHoverWidget.foreground": "#EBDBB2", // work_fg
+    "editorHoverWidget.border": "#3D4852", // work_popup_border
+    "editorHoverWidget.statusBarBackground": "#1F252B", // work_bg
+    "editorHoverWidget.highlightForeground": "#FB4934", // syntax_keyword
+    "editorInlayHint.parameterForeground": "#5C6773", // work_line_number
+    "editorInlayHint.parameterBackground": "#1F252B", // work_bg
+    "editorInlayHint.typeForeground": "#5C6773", // work_line_number
+    "editorInlayHint.typeBackground": "#1F252B", // work_bg
+    // F8 diagnostics: VSCode colors the border by severity by default.
+    "editorMarkerNavigation.background": "#1F252B", // work_bg
+    "editorMarkerNavigationError.background": "#3D4852", // work_popup_border
+    "editorMarkerNavigationError.headerBackground": "#1F252B", // work_bg
+    "editorMarkerNavigationWarning.background": "#3D4852", // work_popup_border
+    "editorMarkerNavigationWarning.headerBackground": "#1F252B", // work_bg
+    "editorMarkerNavigationInfo.background": "#3D4852", // work_popup_border
+    "editorMarkerNavigationInfo.headerBackground": "#1F252B", // work_bg
+    "peekView.border": "#3D4852", // work_popup_border
+    "peekViewEditor.background": "#1F252B", // work_bg
+    "peekViewEditorGutter.background": "#1F252B", // work_bg
+    "peekViewEditorStickyScroll.background": "#1F252B", // work_bg
+    "peekViewResult.background": "#1F252B", // work_bg
+    "peekViewResult.fileForeground": "#EBDBB2", // work_fg
+    "peekViewResult.lineForeground": "#EBDBB2", // work_fg
+    "peekViewResult.selectionBackground": "#3A4754", // work_selection
+    "peekViewResult.selectionForeground": "#EBDBB2", // work_selection_text
+    // Deviation: match highlights keep their text colors, so they're ansi_11
+    // like the selection, not work_selection.
+    "peekViewEditor.matchHighlightBackground": "#3A4754", // work_selection
+    "peekViewResult.matchHighlightBackground": "#0E1215", // frame_dark_shadow
+    "peekViewTitle.background": "#1F252B", // work_bg
+    "peekViewTitleLabel.foreground": "#EBDBB2", // work_fg
+    "peekViewTitleDescription.foreground": "#5C6773", // work_line_number
+
+    // Editor
+    "editor.background": "#1F252B", // work_bg
+    "editor.foreground": "#EBDBB2", // work_fg
+    "editorCursor.foreground": "#FE8019", // work_cursor
+    "editorCursor.background": "#1F252B", // work_cursor_text
+    "editor.lineHighlightBackground": "#262D34", // work_cursorline
+    "editor.lineHighlightBorder": "#262D34", // work_cursorline (no outline)
+    // Deviation: the selection is ansi_11 (frame_light when the editor isn't
+    // focused, as in Frame lists), not work_selection with
+    // work_selection_text. VSCode only honors editor.selectionForeground in
+    // high-contrast themes, so selected text keeps its token colors, and the
+    // dark syntax colors vanish on navy. Bright yellow is K-95's highlight.
+    "editor.selectionBackground": "#3A4754", // work_selection
+    "editor.inactiveSelectionBackground": "#343E47", // frame_light
+    "editorGutter.background": "#1F252B", // work_bg
+    "editorLineNumber.foreground": "#5C6773", // work_line_number
+    "editorLineNumber.activeForeground": "#5C6773", // work_line_number
+    "editorRuler.foreground": "#2C343C", // work_grid
+    "editorIndentGuide.background1": "#2C343C", // work_grid
+    "editorIndentGuide.activeBackground1": "#2C343C", // work_grid
+    "editorError.foreground": "#FB4934", // syntax_error
+    "editorWarning.foreground": "#FABD2F", // syntax_warning
+
+    // Integrated terminal: Windows VGA ANSI
+    "terminal.background": "#1F252B", // work_bg
+    "terminal.foreground": "#EBDBB2", // work_fg
+    "terminalCursor.foreground": "#FE8019", // work_cursor
+    "terminalCursor.background": "#1F252B", // work_cursor_text
+    "terminal.selectionBackground": "#3A4754", // work_selection
+    "terminal.selectionForeground": "#EBDBB2", // work_selection_text
+    "terminal.ansiBlack": "#2C343C", // ansi_0
+    "terminal.ansiRed": "#E0402F", // ansi_1
+    "terminal.ansiGreen": "#98971A", // ansi_2
+    "terminal.ansiYellow": "#D79921", // ansi_3
+    "terminal.ansiBlue": "#458588", // ansi_4
+    "terminal.ansiMagenta": "#B16286", // ansi_5
+    "terminal.ansiCyan": "#689D6A", // ansi_6
+    "terminal.ansiWhite": "#A89984", // ansi_7
+    "terminal.ansiBrightBlack": "#5C6773", // ansi_8
+    "terminal.ansiBrightRed": "#FB4934", // ansi_9
+    "terminal.ansiBrightGreen": "#B8BB26", // ansi_10
+    "terminal.ansiBrightYellow": "#FABD2F", // ansi_11
+    "terminal.ansiBrightBlue": "#83A598", // ansi_12
+    "terminal.ansiBrightMagenta": "#D3869B", // ansi_13
+    "terminal.ansiBrightCyan": "#8EC07C", // ansi_14
+    "terminal.ansiBrightWhite": "#FBF1C7" // ansi_15
+  },
+  // Nothing is italic or bold: every rule sets fontStyle "" so emphasis
+  // comes from color only.
+  "tokenColors": [
+    {
+      "settings": {
+        "foreground": "#EBDBB2", // work_fg
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "syntax_comment",
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#928374", "fontStyle": "" } // syntax_comment
+    },
+    {
+      "name": "syntax_keyword",
+      "scope": [
+        "keyword",
+        "keyword.operator.new",
+        "keyword.operator.expression",
+        "storage",
+        "variable.language",
+        "markup.heading"
+      ],
+      "settings": { "foreground": "#FB4934", "fontStyle": "" } // syntax_keyword
+    },
+    {
+      "name": "syntax_string",
+      "scope": [
+        "string",
+        "punctuation.definition.string",
+        "markup.inline.raw",
+        "markup.fenced_code",
+        "markup.inserted"
+      ],
+      "settings": { "foreground": "#B8BB26", "fontStyle": "" } // syntax_string
+    },
+    {
+      "name": "syntax_number",
+      "scope": ["constant.numeric"],
+      "settings": { "foreground": "#D3869B", "fontStyle": "" } // syntax_number
+    },
+    {
+      "name": "syntax_function",
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "entity.name.tag"
+      ],
+      "settings": { "foreground": "#8EC07C", "fontStyle": "" } // syntax_function
+    },
+    {
+      "name": "syntax_type",
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "entity.name.namespace",
+        "entity.other.inherited-class",
+        "support.type",
+        "support.class",
+        "storage.type.primitive",
+        "storage.type.built-in"
+      ],
+      "settings": { "foreground": "#FABD2F", "fontStyle": "" } // syntax_type
+    },
+    {
+      "name": "syntax_constant",
+      "scope": [
+        "constant",
+        "support.constant",
+        "variable.other.constant",
+        "variable.other.enummember",
+        "entity.other.attribute-name"
+      ],
+      "settings": { "foreground": "#FE8019", "fontStyle": "" } // syntax_constant
+    },
+    {
+      "name": "syntax_operator",
+      "scope": ["keyword.operator", "punctuation"],
+      "settings": { "foreground": "#A89984", "fontStyle": "" } // syntax_operator
+    },
+    {
+      "name": "syntax_error",
+      "scope": ["invalid", "markup.deleted"],
+      "settings": { "foreground": "#FB4934", "fontStyle": "" } // syntax_error
+    },
+    {
+      "name": "syntax_warning",
+      "scope": ["invalid.deprecated", "markup.changed"],
+      "settings": { "foreground": "#FABD2F", "fontStyle": "" } // syntax_warning
+    },
+    {
+      "name": "no emphasis",
+      "scope": [
+        "markup.bold",
+        "markup.italic",
+        "markup.underline",
+        "markup.strikethrough",
+        "emphasis",
+        "strong"
+      ],
+      "settings": { "fontStyle": "" }
+    }
+  ]
+}

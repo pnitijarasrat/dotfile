@@ -1,0 +1,103 @@
+{
+  "name": "Gruvbox Slate",
+  "work_description": "dark: Gruvbox cream on blue-grey slate, Gruvbox orange accent",
+  "shadows": true,
+  "macos": { "appearance": "dark", "accent": "orange", "highlight": "orange" },
+  "vscode": { "selection": "work_selection", "completion_match": "frame_selection", "peek_match": "frame_dark_shadow", "modern_ui": true, "title_bar": "native" },
+  "rules": { "opacity": 0.85, "blur": 20, "radius": 10, "icons": true },
+  "bar": {
+    "opacity": 0.85,
+    "blur": 20,
+    "height": 28,
+    "fonts": {
+      "symbols": { "family": "SF Pro", "size": 13 },
+      "label": { "family": "JetBrainsMonoNL Nerd Font", "size": 13 },
+      "app": { "family": "sketchybar-app-font", "size": 13, "front_app_size": 15 }
+    }
+  },
+  "borders": { "width": 2, "active": "frame_selection", "inactive": "frame_shadow" },
+  "palettes": {
+    "frame": {
+      "frame_face": "#2A323A",
+      "frame_highlight": "#3D4852",
+      "frame_light": "#343E47",
+      "frame_shadow": "#171C21",
+      "frame_dark_shadow": "#0E1215",
+      "frame_title": "#2A323A",
+      "frame_title_text": "#EBDBB2",
+      "frame_title_inactive": "#2A323A",
+      "frame_title_inactive_text": "#6F7B86",
+      "frame_text": "#EBDBB2",
+      "frame_gray_text": "#8E99A3",
+      "frame_window": "#1F252B",
+      "frame_selection": "#FE8019",
+      "frame_selection_text": "#1F252B",
+      "frame_tooltip": "#343E47",
+      "frame_desktop": "#171C21",
+      "frame_desktop_text": "#EBDBB2"
+    },
+    "work": {
+      "work_bg": "#1F252B",
+      "work_fg": "#EBDBB2",
+      "work_cursor": "#FE8019",
+      "work_cursor_text": "#1F252B",
+      "work_cursorline": "#262D34",
+      "work_selection": "#3A4754",
+      "work_selection_text": "#EBDBB2",
+      "work_line_number": "#5C6773",
+      "work_grid": "#2C343C",
+      "work_popup_border": "#3D4852"
+    },
+    "ansi": {
+      "ansi_0": "#2C343C",
+      "ansi_1": "#E0402F",
+      "ansi_2": "#98971A",
+      "ansi_3": "#D79921",
+      "ansi_4": "#458588",
+      "ansi_5": "#B16286",
+      "ansi_6": "#689D6A",
+      "ansi_7": "#A89984",
+      "ansi_8": "#5C6773",
+      "ansi_9": "#FB4934",
+      "ansi_10": "#B8BB26",
+      "ansi_11": "#FABD2F",
+      "ansi_12": "#83A598",
+      "ansi_13": "#D3869B",
+      "ansi_14": "#8EC07C",
+      "ansi_15": "#FBF1C7"
+    },
+    "syntax": {
+      "syntax_comment": "#928374",
+      "syntax_keyword": "#FB4934",
+      "syntax_string": "#B8BB26",
+      "syntax_number": "#D3869B",
+      "syntax_function": "#8EC07C",
+      "syntax_type": "#FABD2F",
+      "syntax_constant": "#FE8019",
+      "syntax_operator": "#A89984",
+      "syntax_error": "#FB4934",
+      "syntax_warning": "#FABD2F"
+    },
+    "frame_data": {
+      "frame_data_red": "#FB4934",
+      "frame_data_green": "#B8BB26",
+      "frame_data_yellow": "#FABD2F",
+      "frame_data_blue": "#83A598",
+      "frame_data_magenta": "#D3869B",
+      "frame_data_cyan": "#8EC07C",
+      "frame_data_orange": "#FE8019"
+    }
+  },
+  "fonts": {
+    "work": {
+      "family": ["JetBrainsMonoNL Nerd Font", "Menlo", "Thonburi"],
+      "ghostty_size": 14,
+      "vscode_size": 11
+    },
+    "frame": {
+      "family": "SF Pro",
+      "size": 13,
+      "bold": "SF Pro Text Semibold"
+    }
+  }
+}
